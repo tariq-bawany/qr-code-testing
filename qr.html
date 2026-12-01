@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR maker</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:480px;margin:40px auto;padding:0 16px;color:#222}
+  input{width:100%;padding:10px;font-size:16px;box-sizing:border-box}
+  button{margin-top:10px;padding:10px 18px;font-size:16px;cursor:pointer}
+  #qr{margin:20px 0;background:#fff;padding:12px;display:inline-block}
+</style>
+</head>
+<body>
+<h2>QR maker</h2>
+<p>Enter the address of your redirect page (your github.io link), then print the QR.</p>
+<input id="url" type="text" placeholder="https://yourusername.github.io/">
+<button onclick="make()">Make QR</button>
+<div><div id="qr"></div></div>
+<button id="dl" style="display:none" onclick="download()">Download PNG</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  // Default to this site's own address (the folder this page is in).
+  document.getElementById("url").value = location.href.replace(/qr\.html.*$/, "");
+  function make() {
+    var box = document.getElementById("qr");
+    box.innerHTML = "";
+    var v = document.getElementById("url").value.trim();
+    if (!v) return;
+    new QRCode(box, { text: v, width: 300, height: 300, correctLevel: QRCode.CorrectLevel.H });
+    document.getElementById("dl").style.display = "inline-block";
+  }
+  function download() {
+    var c = document.querySelector("#qr canvas");
+    if (!c) return;
+    var a = document.createElement("a");
+    a.href = c.toDataURL("image/png");
+    a.download = "qr.png";
+    a.click();
+  }
+</script>
+</body>
+</html>
